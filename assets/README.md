@@ -1,7 +1,7 @@
 # Profile images
 
 - `support`, `teacher`, `innovator`, `dineflow`: the project illustrations, for light and dark, plus `-narrow` layouts for phones.
-- `stack`: the tools card. Its icons are simple drawings, not brand logos.
+- `skills`: the skills section. Edit the `SKILLS` list in `projects.py`, and the alt text in the profile README, to change it.
 - `hero-*-narrow.svg`: the phone version of the Profilescape hero, whose text is too small at phone width.
 - `projects.py` draws all of them. Run `python assets/projects.py assets`.
 
@@ -14,3 +14,25 @@ Where the numbers come from:
 | Over 91% pass rate, 50 test chats x 3 runs | [multi-agent-customer-support evaluation report](https://github.com/errorboy4O4/multi-agent-customer-support/blob/main/evals/results/suite/report.md): 92.6% and 91.3% for the two designs |
 | 94, 54 and 216 tests | `pytest` in Teacher-AI-Platform, ai-innovator-research-agent and DineFlow, all passing on 19 December 2026 |
 | 10-stage and 7-stage pipelines | The README of each repository |
+
+Where each skill is used:
+
+| Skills | Repositories |
+| --- | --- |
+| Agent design, LangGraph, guardrails, human approval | multi-agent-customer-support |
+| LLM evaluation and failure analysis | multi-agent-customer-support, ai-innovator-research-agent |
+| Grounding and hallucination checks | Teacher-AI-Platform, ai-innovator-research-agent |
+| RAG, ChromaDB, embeddings, vector search | indiamandi (`src/embed.py`, `src/agent.py`) |
+| Claude API | DineFlow, criciq, indiamandi |
+| Gemini API | multi-agent-customer-support, Teacher-AI-Platform, ai-innovator-research-agent, DineFlow |
+| Prompt engineering, structured outputs | ai-innovator-research-agent, Teacher-AI-Platform |
+| Pandas, NumPy, scikit-learn, statistics | criciq, Engage2Value, Linear-Regression-Implementation, Flix-Hackathon-2026 |
+| SQL | multi-agent-customer-support (PostgreSQL), bharatcommerce and DineFlow (SQLite) |
+| Plotly, Streamlit | bharatcommerce, criciq, indiamandi |
+| Power BI, Excel | Power-BI-Sales-Store-Dashboard-Project, vrinda-store-sales-analysis |
+| Flask, SQLAlchemy | DineFlow |
+| FastAPI | multi-agent-customer-support, Teacher-AI-Platform |
+| Suites of up to 828 tests, GitHub Actions | multi-agent-customer-support: 828 passed in CI at `dc24be4` |
+| Vercel, Render | multi-agent-customer-support (both), Teacher-AI-Platform (Vercel) |
+| LangChain | multi-agent-customer-support (`langchain-core`, `langchain-google-genai`) |
+| Hugging Face | indiamandi (`sentence-transformers`, all-MiniLM-L6-v2) |
