@@ -1,75 +1,30 @@
-# Hey, I'm Kaushik 👋
+# Kaushik Gaur
 
-**I build data apps and deploy them.** Not notebooks — actual working products.
+I build AI systems, then test whether they work.
 
-3rd year BS Data Science @ **IIT Madras** · Looking for **DA / DS / ML roles**
+Final-year B.S. in Data Science and Applications at IIT Madras (2023–2027). Looking for AI Engineer, GenAI and Data roles, remote.
 
----
+## Projects
 
-### 🚀 What I've Built
+**[Multi-Agent Customer Support](https://github.com/errorboy4O4/multi-agent-customer-support)** · [Live demo](https://multi-agent-customer-support-sigma.vercel.app)<br>
+A support desk for a fictional clothing store. Agents look up orders and request refunds; a person approves every payout. I ran the same 50 conversations three times through one agent and through a router with two specialists: 92.6% and 91.3%, no measurable difference.
 
-<table>
-<tr>
-<td width="33%" valign="top">
+**[Teacher AI Platform](https://github.com/errorboy4O4/Teacher-AI-Platform)** · [Live demo](https://teacher-ai-platform-ten.vercel.app/)<br>
+Turns a textbook chapter into a lesson plan, teacher guide and assessment book, then checks the result against the source. Two sample packages are published: Science passed the check, History failed it, and both are shown.
 
-**[BharatCommerce](https://github.com/errorboy4O4/bharatcommerce)**
-E-Commerce BI Dashboard
+**[AI Innovator](https://github.com/errorboy4O4/ai-innovator-research-agent)**<br>
+Writes a sourced, one-page company brief from scraped documents that contain planted traps: conflicting figures, stale data, a prompt injection. Over repeated runs the full pipeline scored level with a single-prompt baseline.
 
-`SQL` `Streamlit` `Plotly` `SciPy`
+**[DineFlow](https://github.com/errorboy4O4/DineFlow)**<br>
+Restaurant ordering for customers, chefs, waiters and managers on one Flask API, with an LLM feature that invents dishes from what is in stock. Started as a four-person course project at IIT Madras.
 
-Analyzed **100K+ orders** across 8 tables with 10 advanced SQL queries. Found top 10% sellers = 66% revenue, late deliveries = 2-star review drop.
+## Tools
 
-[▶ Live Demo](https://bharatcommerce.streamlit.app)
+**AI** Claude and Gemini APIs, RAG with ChromaDB, prompt engineering, agent design and evaluation, guardrails<br>
+**Data** Python, Pandas, NumPy, SQL, scikit-learn, Power BI, Excel<br>
+**Apps** Flask, SQLAlchemy, Streamlit, Plotly<br>
+**Working familiarity** LangChain, pgvector, Hugging Face
 
-</td>
-<td width="33%" valign="top">
+## Contact
 
-**[CricIQ](https://github.com/errorboy4O4/criciq)**
-Fantasy Cricket Predictor
-
-`XGBoost` `Python` `Streamlit`
-
-Trained on **22K+ player-match rows** across 17 IPL seasons. 13 engineered features with leakage-safe temporal splits + LLM analysis layer.
-
-[▶ Live Demo](https://criciq-fantasy.streamlit.app)
-
-</td>
-<td width="33%" valign="top">
-
-**[IndiaMandi](https://github.com/errorboy4O4/indiamandi)**
-Agri Price RAG Chatbot
-
-`ChromaDB` `RAG` `Python` `Streamlit`
-
-**172K+ records** embedded in ChromaDB with sub-second semantic retrieval across 268 mandis in 16 states.
-
-[▶ Live Demo](https://indiamandi.streamlit.app)
-
-</td>
-</tr>
-</table>
-
----
-
-### 🛠 Tech Stack
-
-**Languages & Data:** Python · SQL (SQLite, PostgreSQL) · Pandas · NumPy
-
-**Machine Learning:** XGBoost · LightGBM · scikit-learn · Feature Engineering · Model Evaluation
-
-**GenAI / LLM:** RAG Pipelines · ChromaDB · Vector Embeddings · LLM Orchestration · Prompt Engineering
-
-**BI & Visualization:** Streamlit · Plotly · Power BI (DAX) · Seaborn · Matplotlib
-
-**SQL Concepts:** CTEs · Window Functions · NTILE · LAG · RANK · Subqueries · Cohort Analysis · RFM Segmentation
-
-**Tools:** Git · GitHub · Streamlit Cloud · Jupyter Notebook · SciPy
-
----
-
-### 📫 Let's Connect
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/kaushikgaur)
-[![Email](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:kaushikgaur404@gmail.com)
-[![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=About.me&logoColor=white)](https://datascienceportfol.io/kaushikgaur404)
-[![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/errorboy4O4)
+[LinkedIn](https://www.linkedin.com/in/kaushikgaur) · [Email](mailto:kaushikgaur404@gmail.com) · [X](https://x.com/errorboy4O4)
