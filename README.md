@@ -17,4 +17,15 @@
 <p><a href="https://github.com/errorboy4O4/DineFlow"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/dineflow-dark-narrow.svg"><source media="(max-width: 600px)" srcset="assets/dineflow-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dineflow-dark.svg"><img src="assets/dineflow-light.svg" width="100%" alt="DineFlow. Restaurant ordering for guests, chefs, waiters and managers. Describe a craving and AI builds a dish from what's in stock. 216 tests, built by a team of four."></picture></a></p>
 
 <!-- profilescape:start -->
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/errorboy4O4/errorboy4O4/profilescape-output/stack-dark.svg" />
+  <img src="https://raw.githubusercontent.com/errorboy4O4/errorboy4O4/profilescape-output/stack-light.svg" alt="Tech stack: Python, Pandas, SQL, Flask, Streamlit, Plotly, scikit-learn, Power BI, Excel" width="100%" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/errorboy4O4/errorboy4O4/profilescape-output/3d-dark.svg" />
+  <img src="https://raw.githubusercontent.com/errorboy4O4/errorboy4O4/profilescape-output/3d-light.svg" alt="3D contribution landscape: 327 contributions in the last year" width="100%" />
+</picture>
+
 <!-- profilescape:end -->
