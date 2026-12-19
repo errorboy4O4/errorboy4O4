@@ -58,7 +58,7 @@ def label(x, y, s, size, k):
     return t(x, y, s.upper(), size, k["a"], 600, cls="mono", extra=f'letter-spacing="{.08 * size:.2f}"')
 
 
-def halftone(x, y, cols, rows, step, k):
+def halftone(x, y, cols, rows, step, k, op=".38"):
     """Printed-dot accent growing into the bottom right corner (x, y). Used twice: the demo strip and the skills section, on wide screens."""
     s = ""
     for i in range(cols):
@@ -66,12 +66,12 @@ def halftone(x, y, cols, rows, step, k):
             rad = step * .42 * (1 - ((i / cols) ** 2 + (j / rows) ** 2) ** .5)
             if rad > .6:
                 s += f'<circle cx="{x - step * (i + .5):g}" cy="{y - step * (j + .5):g}" r="{rad:.1f}"/>'
-    return f'<g clip-path="url(#card)" fill="{k["b"]}" opacity=".38">{s}</g>'
+    return f'<g clip-path="url(#card)" fill="{k["b"]}" opacity="{op}">{s}</g>'
 
 
-def arrow(x, y, rad, k):
+def arrow(x, y, rad, k, ink=None):
     a = rad * .3
-    return c(x, y, rad, k["chip"], k["border"], 1.5) + p(f"M{x - a:g} {y + a:g}L{x + a:g} {y - a:g}M{x - a * .7:g} {y - a:g}H{x + a:g}V{y + a * .7:g}", stroke=k["a"], sw=rad * .12)
+    return c(x, y, rad, k["chip"], k["border"], 1.5) + p(f"M{x - a:g} {y + a:g}L{x + a:g} {y - a:g}M{x - a * .7:g} {y - a:g}H{x + a:g}V{y + a * .7:g}", stroke=ink or k["a"], sw=rad * .12)
 
 
 # ---------------------------------------------------------------- scenes, each drawn in a 600 x 260 box
@@ -293,24 +293,30 @@ DEMOS = {
 }
 
 
+# The strip has its own look, so it reads as something to open and not as another project card.
+DEMO = dict(panel="url(#demo)", border="rgba(255,255,255,.18)", text="#FFFFFF", muted="#E9EAFF", a="#FFFFFF", b="#FFFFFF", ok="#86F7A8", chip="#FFFFFF", glow=0)
+DEMO_FILL = ('<linearGradient id="demo" x2="1" y2=".12"><stop stop-color="#4A35E8"/><stop offset=".5" stop-color="#3A4BD0"/>'
+             '<stop offset="1" stop-color="#0B6F88"/></linearGradient>')
+
+
 # The strip is drawn 1200 wide and cut into two images at x=600, because GitHub gives each image one link.
 def demo(key, mode, narrow):
-    k = AURORA[mode]
+    k = {**AURORA[mode], **DEMO}
     title, line, note = DEMOS[key]
     last = key == "teacher"
     desc = f"Live demo. {line} {note}".strip()
     if narrow:
         H, gap = (154 if note else 128), (0 if last else 9)
-        b = c(28, 35, 5, k["ok"]) + label(42, 40, "Live demo", 15, k) + arrow(364, 34, 13, k)
+        b = c(28, 35, 5, k["ok"]) + label(42, 40, "Live demo", 15, k) + arrow(364, 34, 13, k, "#4A3AE0")
         b += heading(22, 77, title, 23.5, k, None if last else 350) + t(22, 103, line, 17.5, k["muted"], extra=fit(354 if last else None))
         b += t(22, 129, note, 16.5, k["muted"]) if note else ""
-        return wrap(400, H, title, desc, "", b, k, 18, view=(0, 0, 400, H + gap))
+        return wrap(400, H, title, desc, "", DEMO_FILL + b, k, 18, view=(0, 0, 400, H + gap))
     H, x = 220, 656 if last else 56
-    b = halftone(1200, H, 12, 5, 13, k) if last else p(f"M600 40V{H - 40}", stroke=k["border"], sw=1.5)
-    b += c(x + 7, 56, 6.5, k["ok"]) + label(x + 24, 62, "Live demo", 18, k) + arrow(x + 470, 56, 18, k)
+    b = halftone(1200, H, 12, 5, 13, k, ".3") if last else p(f"M600 40V{H - 40}", stroke="#FFFFFF", sw=1.5, extra='opacity=".28"')
+    b += c(x + 7, 56, 6.5, k["ok"]) + label(x + 24, 62, "Live demo", 18, k) + arrow(x + 470, 56, 18, k, "#4A3AE0")
     b += heading(x, 110, title, 31, k) + t(x, 146, line, 22, k["muted"])
     b += t(x, 177, note, 19, k["muted"]) if note else ""
-    return wrap(1200, H, title, desc, "", b, k, 20, view=(600 if last else 0, 0, 600, H))
+    return wrap(1200, H, title, desc, "", DEMO_FILL + b, k, 20, view=(600 if last else 0, 0, 600, H))
 
 
 def hero_narrow(mode):
