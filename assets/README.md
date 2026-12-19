@@ -1,10 +1,11 @@
 # Profile images
 
 - `support`, `teacher`, `innovator`, `dineflow`: the project illustrations, for light and dark, plus `-narrow` layouts for phones.
+- `stack`: the tools card. Its icons are simple drawings, not brand logos.
 - `hero-*-narrow.svg`: the phone version of the Profilescape hero, whose text is too small at phone width.
 - `projects.py` draws all of them. Run `python assets/projects.py assets`.
 
-Every other card is drawn each day by `.github/workflows/profilescape.yml`.
+The hero, social buttons and contribution card are drawn each day by `.github/workflows/profilescape.yml`.
 
 Where the numbers come from:
 

@@ -1,4 +1,4 @@
-"""Project illustrations and the phone hero, drawn in Profilescape's aurora palette.
+"""Project illustrations, the stack card and the phone hero, drawn in Profilescape's aurora palette.
 
 Each image comes in dark and light, plus a -narrow layout for phones.
 Usage: python projects.py <output dir>
@@ -271,6 +271,31 @@ def hero_narrow(mode):
     return wrap(W, H, "Kaushik Gaur, AI Engineer", "I build AI systems, then test whether they work.", css, body, k, 18)
 
 
+STACK = {  # 24 x 24 line icons, not brand logos
+ "Python": "M8 7l-5 5l5 5M16 7l5 5l-5 5M13.5 4l-3 16",
+ "Pandas": "M4 4h16v16h-16zM4 9.3h16M4 14.6h16M9.3 4v16",
+ "SQL": "M4 6c0 -4 16 -4 16 0s-16 4 -16 0v12c0 4 16 4 16 0v-12M4 12c0 4 16 4 16 0",
+ "scikit-learn": "M12 4.5v4M6 17l4 -5M18 17l-4 -5M14.5 10.5a2.5 2.5 0 1 1 -5 0a2.5 2.5 0 0 1 5 0M13.7 3.5a1.7 1.7 0 1 1 -3.4 0a1.7 1.7 0 0 1 3.4 0M7 18.5a2 2 0 1 1 -4 0a2 2 0 0 1 4 0M21 18.5a2 2 0 1 1 -4 0a2 2 0 0 1 4 0",
+ "Flask": "M9 3h6M10 3v6l-6 10q-1 2 1.5 2h13q2.5 0 1.5 -2l-6 -10v-6M7 15h10",
+ "Streamlit": "M3 5h18v14h-18zM3 9h18M7 15h6M16 13v4",
+ "Plotly": "M3 3v18h18M7 15l4 -5l4 3l5 -7",
+ "Power BI": "M5 20v-6M10 20v-10M15 20v-13M20 20v-16",
+ "Excel": "M4 3h16v18h-16zM8 9l8 8M16 9l-8 8M4 7h16"}
+
+
+def stack(mode, narrow):
+    k = AURORA[mode]; n = len(STACK); W, H = (400, 330) if narrow else (1200, 168); cols = 3 if narrow else n; m, g, hh = (18, 10, 91) if narrow else (28, 12, 112)
+    w = (W - 2 * m - (cols - 1) * g) / cols; b = ""
+    for i, (nm, d) in enumerate(STACK.items()):
+        x, y = m + (i % cols) * (w + g), (18 if narrow else 28) + (i // cols) * (hh + g)
+        s = 1.35 if narrow else 1.6
+        b += r(round(x, 1), y, round(w, 1), hh, 14, k["alt"], k["border"], 1.5)
+        b += f'<g transform="translate({x + w / 2 - 12 * s:.1f} {y + (14 if narrow else 18)}) scale({s})">{p(d, stroke="url(#ic)", sw=1.8)}</g>'
+        b += t(round(x + w / 2, 1), y + hh - (15 if narrow else 18), nm, 16 if narrow else 17.5, k["text"], 600, "middle")
+    b = f'<defs><linearGradient id="ic" gradientUnits="userSpaceOnUse" x1="3" y1="3" x2="21" y2="21"><stop stop-color="{k["a"]}"/><stop offset="1" stop-color="{k["b"]}"/></linearGradient></defs>' + b
+    return wrap(W, H, "Tech stack", ", ".join(STACK), "", b, k, 18 if narrow else 20)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     for mode in AURORA:
@@ -278,5 +303,8 @@ if __name__ == "__main__":
             for nr in (False, True):
                 with open(f"{OUT}/{key}-{mode}{'-narrow' if nr else ''}.svg", "w", encoding="utf8", newline="\n") as f:
                     f.write(card(key, mode, nr))
+        for nr in (False, True):
+            with open(f"{OUT}/stack-{mode}{'-narrow' if nr else ''}.svg", "w", encoding="utf8", newline="\n") as f:
+                f.write(stack(mode, nr))
         with open(f"{OUT}/hero-{mode}-narrow.svg", "w", encoding="utf8", newline="\n") as f:
             f.write(hero_narrow(mode))

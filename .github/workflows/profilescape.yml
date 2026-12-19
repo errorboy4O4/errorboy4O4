@@ -56,30 +56,11 @@ jobs:
               }
             }
 
-      # These go between the profilescape markers in README.md.
-      - name: Cards below the projects
+      # This goes between the profilescape markers in README.md.
+      - name: Contribution card
         uses: chethandvg/profilescape@6de24159e20a89dabf7b167088a02b444a5fe53f # v1 (v1.0.1)
         with:
           theme: aurora
-          cards: stack, 3d
+          cards: 3d
           include_private: false
           readme: README.md
-          config: |
-            {
-              "options": {
-                "stack": {
-                  "icons": [
-                    "python:Python",
-                    "pandas:Pandas",
-                    "sql:SQL",
-                    "flask:Flask",
-                    "streamlit:Streamlit",
-                    "plotly:Plotly",
-                    "scikitlearn:scikit-learn",
-                    "powerbi:Power BI",
-                    "excel:Excel"
-                  ],
-                  "perRow": 9
-                }
-              }
-            }

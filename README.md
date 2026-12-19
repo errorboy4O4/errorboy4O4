@@ -16,12 +16,9 @@
 
 <p><a href="https://github.com/errorboy4O4/DineFlow"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/dineflow-dark-narrow.svg"><source media="(max-width: 600px)" srcset="assets/dineflow-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/dineflow-dark.svg"><img src="assets/dineflow-light.svg" width="100%" alt="DineFlow. Restaurant ordering for guests, chefs, waiters and managers. Describe a craving and AI builds a dish from what's in stock. 216 tests, built by a team of four."></picture></a></p>
 
-<!-- profilescape:start -->
+<p><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stack-dark-narrow.svg"><source media="(max-width: 600px)" srcset="assets/stack-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" width="100%" alt="Tools: Python, Pandas, SQL, scikit-learn, Flask, Streamlit, Plotly, Power BI, Excel"></picture></p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/errorboy4O4/errorboy4O4/profilescape-output/stack-dark.svg" />
-  <img src="https://raw.githubusercontent.com/errorboy4O4/errorboy4O4/profilescape-output/stack-light.svg" alt="Tech stack: Python, Pandas, SQL, Flask, Streamlit, Plotly, scikit-learn, Power BI, Excel" width="100%" />
-</picture>
+<!-- profilescape:start -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/errorboy4O4/errorboy4O4/profilescape-output/3d-dark.svg" />
