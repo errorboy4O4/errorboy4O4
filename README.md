@@ -8,7 +8,7 @@ Final-year B.S. in Data Science and Applications at IIT Madras (2023–2027). Op
 
 <p><a href="https://github.com/errorboy4O4/multi-agent-customer-support"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/cards/support-dark-narrow.svg"><source media="(max-width: 600px)" srcset="assets/cards/support-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/cards/support-dark.svg"><img src="assets/cards/support-light.svg" width="100%" alt="Multi-Agent Customer Support. Agents write the refund request, a person approves it, and plain code records the payout."></picture></a></p>
 
-A support desk for a fictional clothing store. I ran the same 50 conversations three times through one agent and through a router with two specialists. One agent passed 92.6%, the router 91.3%: no measurable difference.
+A support desk for a fictional clothing store. I ran the same 50 conversations three times through one agent and through a router with two specialists. One agent passed 92.6%, the router 91.3%: no measurable difference. The demo server sleeps when idle, so the first visit can take a minute or two.
 
 [**Live demo**](https://multi-agent-customer-support-sigma.vercel.app) &nbsp;&nbsp; [Code](https://github.com/errorboy4O4/multi-agent-customer-support) &nbsp;&nbsp; [Evaluation report](https://github.com/errorboy4O4/multi-agent-customer-support/blob/main/evals/results/suite/report.md)
 
