@@ -106,11 +106,10 @@ def teacher(k):
 
 def innovator(k):
     css = ("@keyframes scan{0%{transform:translateX(0);opacity:0}6%{opacity:1}52%{opacity:1}58%,100%{transform:translateX(392px);opacity:0}}"
-           ".scan{animation:scan 9s linear infinite}"
-           "@keyframes ln{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}")
-    for i, a in enumerate((14, 40)):
-        css += f"@keyframes cg{i}{{0%,{a}%{{opacity:0;transform:scale(.8)}}{a + 5}%,96%{{opacity:1;transform:none}}100%{{opacity:0}}}}.cg{i}{{transform-box:fill-box;transform-origin:center;animation:cg{i} 9s ease-out infinite}}"
-    css += "@keyframes br{0%,56%{opacity:.25}66%,96%{opacity:1}100%{opacity:.25}}.br{animation:br 9s ease-in-out infinite}"
+           ".scan{animation:scan 9s linear infinite}")
+    # Labels and brief always stay on screen. The scan outlines each catch as it passes, then the brief.
+    css += "".join(f"@keyframes {n}{{0%,{at}%{{opacity:0}}{at + 4}%,{at + 16}%{{opacity:1}}{at + 24}%,100%{{opacity:0}}}}.{n}{{animation:{n} 9s ease-in-out infinite}}"
+                   for n, at in (("cg0", 12), ("cg1", 36), ("br", 58)))
     s = ""
     for i, nm in enumerate(("Stale data", "Wrong company", "Figures clash", "Hidden prompt")):
         x, y = (i % 2) * 202, 10 + (i // 2) * 124
@@ -119,16 +118,18 @@ def innovator(k):
         s += p(f"M{x + 160} {y}V{y + 30}H{x + 190}", stroke=k["border"], sw=1.5)
         for j, w in enumerate((104, 134, 80)):
             s += r(x + 18, y + 20 + j * 16, w, 6, 3, k["empty"])
-        s += (f'<g class="cg{i % 2}">{r(x + 10, y + 64, 170, 38, 12, k["warm"], extra='opacity=".16"')}'
+        s += (f'{r(x + 10, y + 64, 170, 38, 12, k["warm"], extra='opacity=".16"')}'
               f'{p(f"M{x + 27} {y + 73}l10 18h-20Z", fill=k["warm"], stroke=k["warm"], sw=3)}{p(f"M{x + 27} {y + 79}v5", stroke=k["on"], sw=2.4)}{c(x + 27, y + 88.4, 1.4, k["on"])}'
-              f'{t(x + 43, y + 89.5, nm, 17, k["text"], 600)}</g>')
+              f'{t(x + 43, y + 89.5, nm, 17, k["text"], 600)}'
+              f'{r(x + 10, y + 64, 170, 38, 12, "none", k["warm"], 3, f'class="cg{i % 2}" opacity="0"')}')
     s += (f'<g class="scan">{r(-3, 0, 6, 256, 3, "url(#accv)")}{r(-46, 0, 46, 256, 0, "url(#beam)")}</g>')
     s += p("M404 132h26M421 122l11 10l-11 10", stroke=k["b"], sw=3.5)
-    s += f'<g class="br">{r(444, 14, 152, 232, 16, k["alt"], "url(#acc)", 2.5)}{t(464, 50, "Brief", 24, k["text"], 700)}'
+    s += f'{r(444, 14, 152, 232, 16, k["alt"], "url(#acc)", 2.5)}{t(464, 50, "Brief", 24, k["text"], 700)}'
     for j, (w, q) in enumerate(((78, 1), (66, 2), (82, 3), (58, 4))):
         yy = 76 + j * 32
         s += r(464, yy, w, 8, 4, k["faint"], extra='opacity=".7"') + r(556, yy - 7, 24, 22, 7, k["a"]) + t(568, yy + 9.5, str(q), 15, k["on"], 700, "middle")
-    s += c(478, 220, 12, k["ok"]) + tick(477, 220, k["on"], .85) + t(498, 227, "Cited", 20, k["text"], 600) + "</g>"
+    s += c(478, 220, 12, k["ok"]) + tick(477, 220, k["on"], .85) + t(498, 227, "Cited", 20, k["text"], 600)
+    s += r(444, 14, 152, 232, 16, "none", k["b"], 5, 'class="br" opacity="0"')
     return css, s
 
 
