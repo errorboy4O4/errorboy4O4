@@ -43,35 +43,32 @@ def tick(x, y, col, s=1, sw=3):
     return p(f"M{x - 6 * s} {y}l{4.5 * s} {5 * s}l{8 * s} {-10 * s}", stroke=col, sw=sw)
 
 
-def show(a, b, name, rise=8):
-    """Keyframes: hidden until a%, visible to b%, then out. At rest the element is visible."""
-    return (f"@keyframes {name}{{0%,{a}%{{opacity:0;transform:translateY({rise}px)}}{a + 4}%,{b}%{{opacity:1;transform:none}}"
-            f"{min(b + 4, 100)}%,100%{{opacity:0;transform:none}}}}.{name}{{animation:{name} 10s ease-out infinite}}")
-
-
 # ---------------------------------------------------------------- scenes, each drawn in a 600 x 260 box
 
 def support(k):
-    css = show(2, 94, "s1") + show(14, 94, "s2") + show(30, 94, "s3") + show(46, 94, "s4")
-    css += ("@keyframes ap{0%,62%{opacity:0}66%,94%{opacity:1}98%,100%{opacity:0}}.ap{animation:ap 10s linear infinite}"
-            "@keyframes trav{0%,38%{offset-distance:0%;opacity:0}41%{opacity:1}48%,100%{offset-distance:100%;opacity:0}}"
+    # Everything stays on screen. Motion only marks the current step, so any frame tells the whole story.
+    css = "".join(f"@keyframes s{i}{{0%,{at}%{{opacity:0}}{at + 4}%,{at + 12}%{{opacity:1}}{at + 18}%,100%{{opacity:0}}}}.s{i}{{animation:s{i} 10s ease-in-out infinite}}"
+                  for i, at in ((1, 14), (2, 26), (3, 38), (4, 52)))
+    css += ("@keyframes ap{0%,14%{opacity:1}18%,66%{opacity:0}69%,100%{opacity:1}}.ap{animation:ap 10s linear infinite}"
+            "@keyframes trav{0%,44%{offset-distance:0%;opacity:0}47%{opacity:1}54%,100%{offset-distance:100%;opacity:0}}"
             ".trav{offset-path:path('M330 206C372 206 364 130 404 130');animation:trav 10s ease-in-out infinite}"
-            "@keyframes cur{0%,50%{transform:translate(34px,40px)}62%,100%{transform:none}}.cur{animation:cur 10s ease-in-out infinite}")
+            "@keyframes cur{0%,14%{transform:none}26%,52%{transform:translate(14px,24px)}64%,100%{transform:none}}.cur{animation:cur 10s ease-in-out infinite}")
+    ring = lambda n, x, y, w, h, rx: r(x, y, w, h, rx, "none", k["b"], 3, f'class="s{n}" opacity="0"')
     s = r(0, 6, 330, 248, 20, k["alt"], k["border"], 1.5)
-    s += f'<g class="s1">{r(92, 26, 222, 48, 18, "url(#acc)")}{t(203, 57, "Can I get a refund?", 21, k["on"], 600, "middle")}</g>'
-    s += (f'<g class="s2">{c(34, 108, 15, k["a"])}{r(25, 102, 18, 12, 4, k["on"])}{c(30.5, 108, 2, k["a"])}{c(37.5, 108, 2, k["a"])}'
+    s += f'{r(92, 26, 222, 48, 18, "url(#acc)")}{t(203, 57, "Can I get a refund?", 21, k["on"], 600, "middle")}{ring(1, 88, 22, 230, 56, 22)}'
+    s += (f'{c(34, 108, 15, k["a"])}{r(25, 102, 18, 12, 4, k["on"])}{c(30.5, 108, 2, k["a"])}{c(37.5, 108, 2, k["a"])}'
           f'{p("M34 93v-7", stroke=k["a"], sw=2.5)}{c(34, 84, 3, k["b"])}'
           f'{r(58, 88, 196, 82, 18, k["panel"], k["border"], 1.5)}{tick(81, 114, k["ok"])}{t(98, 121, "Order found", 20, k["text"], 500)}'
-          f'{tick(81, 145, k["ok"])}{t(98, 152, "Policy checked", 20, k["text"], 500)}</g>')
-    s += f'<g class="s3">{r(58, 184, 252, 48, 18, k["panel"], k["border"], 1.5)}{t(76, 215, "Sent for approval", 20, k["text"], 500)}{c(286, 208, 6, k["warm"])}</g>'
+          f'{tick(81, 145, k["ok"])}{t(98, 152, "Policy checked", 20, k["text"], 500)}{ring(2, 58, 88, 196, 82, 18)}')
+    s += f'{r(58, 184, 252, 48, 18, k["panel"], k["border"], 1.5)}{t(76, 215, "Sent for approval", 20, k["text"], 500)}{c(286, 208, 6, k["warm"])}{ring(3, 58, 184, 252, 48, 18)}'
     s += p("M330 206C372 206 364 130 404 130", stroke=k["border"], sw=3, extra='stroke-dasharray="2 8"')
     s += c(0, 0, 7, k["b"], extra='class="trav"')
-    s += (f'<g class="s4">{r(404, 34, 192, 192, 20, k["alt"], k["border"], 1.5)}'
+    s += (f'{r(404, 34, 192, 192, 20, k["alt"], k["border"], 1.5)}{ring(4, 404, 34, 192, 192, 20)}'
           f'{c(500, 82, 17, k["b"])}{p("M470 124a30 24 0 0 1 60 0Z", fill=k["b"])}'
           f'{t(500, 152, "A person decides", 19, k["muted"], 500, "middle")}'
           f'{r(430, 168, 140, 40, 20, k["a"])}{t(500, 195, "Approve", 20, k["on"], 700, "middle")}'
           f'<g class="ap">{r(430, 168, 140, 40, 20, k["ok"])}{tick(451, 188, k["on"], .9)}{t(510, 194.5, "Approved", 18.5, k["on"], 700, "middle")}</g>'
-          f'<g class="cur">{p("M556 196l0 26l7 -6l5 11l6 -3l-5 -10l9 -1Z", fill=k["text"], stroke=k["panel"], sw=1.5)}</g></g>')
+          f'<g class="cur">{p("M556 196l0 26l7 -6l5 11l6 -3l-5 -10l9 -1Z", fill=k["text"], stroke=k["panel"], sw=1.5)}</g>')
     return css, s
 
 

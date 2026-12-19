@@ -41,7 +41,7 @@ jobs:
                     "SQL"
                   ],
                   "status": "Open to remote roles",
-                  "code": "for chat in test_chats:\n    for run in range(3):\n        reply = agent(chat)\n        check(reply, chat.rules)",
+                  "code": "results = []\nfor chat in test_chats:\n    for run in range(3):\n        reply = agent(chat)\n        ok = check(reply, chat.rules)\n        results.append(ok)\n\nrate = sum(results) / len(results)\nprint(f\"pass rate: {rate:.1%}\")",
                   "codeLanguage": "python",
                   "codeFile": "evals.py"
                 },
