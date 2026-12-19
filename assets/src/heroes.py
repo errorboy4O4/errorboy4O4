@@ -83,11 +83,14 @@ def hero_a(theme, narrow):
     W = 400 if narrow else 840
     css, body = "", ""
     if narrow:
-        ns, ny, ls, ly, rs, ry, gy = 53.5, 46, 16.5, 84, 13.5, 111, 168
+        ns, ny, ls, ly, rs, ry, gy = 53.5, 46, 23, 92, 17, 158, 224
     else:
         ns, ny, ls, ly, rs, ry, gy = 112, 88, 27, 144, 18, 182, 262
     body += name_settle(-7 if not narrow else -3, ny, ns, c["ink"])
-    body += text(LINE, 0, ly, ls, c["ink"], 500)
+    if narrow:
+        body += text("I build AI systems,", 0, ly, ls, c["ink"], 500) + text("then test whether they work.", 0, ly + 29, ls, c["ink"], 500)
+    else:
+        body += text(LINE, 0, ly, ls, c["ink"], 500)
     rc, rb = roles(0, ry, rs, c); css += rc; body += rb
     pitch = W / 50; r = pitch * (0.33 if narrow else 0.32); rowp = 15 if narrow else 19
     css += ("@keyframes on{0%{opacity:.14}100%{opacity:1}}"
@@ -101,7 +104,7 @@ def hero_a(theme, narrow):
     y = gy
     cols = [["", []] for _ in range(50)]
     for arch, label, score in (("single", "One agent with every tool", "92.6%"), ("router", "Router with two specialists", "91.3%")):
-        fs = 12.5 if narrow else 15
+        fs = 16 if narrow else 15
         body += text(label, 0, y - (14 if narrow else 18), fs, c["mute"], 450)
         body += text(score, W, y - (14 if narrow else 18), fs, c["ink"], 650, anchor="end")
         for ri, row in enumerate(g[arch]):
@@ -124,10 +127,10 @@ def hero_a(theme, narrow):
                 body += f'<circle cx="{n(cx)}" cy="{n(cy)}" r="{n(r * .35)}" fill="{c["mute"]}"/>'
     cy = y - (19 if narrow else 23)
     if narrow:
-        a = ["300 test conversations with my support agents. Rings failed,", "the speck is a provider error. No measurable difference."]
+        a = ["300 test conversations with my support agents.", "Rings failed, the speck is a provider error.", "No measurable difference."]
         for k, s in enumerate(a):
-            body += text(s, 0, cy + k * 18, 12.5, c["mute"])
-        H = cy + 28
+            body += text(s, 0, cy + 4 + k * 21, 15.5, c["mute"])
+        H = cy + 54
     else:
         body += text("300 test conversations with my support agents. Rings failed, the speck is a provider error. No measurable difference.", 0, cy, 15, c["mute"])
         H = cy + 12
