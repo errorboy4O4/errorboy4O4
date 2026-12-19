@@ -6,7 +6,7 @@
 - `hero-*-narrow.svg`: the phone version of the Profilescape hero, whose text is too small at phone width.
 - `projects.py` draws all of them. Run `python assets/projects.py assets`.
 
-The hero, social buttons and contribution card are drawn each day by `.github/workflows/profilescape.yml`.
+The hero, social buttons and contribution card are redrawn every hour, and after each push, by `.github/workflows/profilescape.yml`.
 
 Where the numbers come from:
 

@@ -2,7 +2,9 @@ name: Profilescape
 
 on:
   schedule:
-    - cron: "23 4 * * *" # 09:53 IST, every day
+    - cron: "23 * * * *" # every hour, so the contribution card stays current
+  push:
+    branches: [main] # the card commits made by this workflow do not start it again
   workflow_dispatch:
 
 permissions:
