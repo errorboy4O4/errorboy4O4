@@ -1,0 +1,85 @@
+name: Profilescape
+
+on:
+  schedule:
+    - cron: "23 4 * * *" # 09:53 IST, every day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profilescape
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # The hero and social buttons sit above the projects, so they get their own
+      # branch and README.md links to them directly.
+      - name: Hero and social buttons
+        uses: chethandvg/profilescape@6de24159e20a89dabf7b167088a02b444a5fe53f # v1 (v1.0.1)
+        with:
+          theme: aurora
+          cards: hero, socials
+          include_private: false
+          branch: profilescape-hero
+          config: |
+            {
+              "options": {
+                "hero": {
+                  "role": "AI Engineer",
+                  "tagline": [
+                    "I build AI systems,",
+                    "then test whether they work."
+                  ],
+                  "chips": [
+                    "Python",
+                    "LLM Agents & Evaluation",
+                    "RAG",
+                    "SQL"
+                  ],
+                  "status": "Open to remote roles",
+                  "code": "for chat in test_chats:\n    for run in range(3):\n        reply = agent(chat)\n        check(reply, chat.rules)",
+                  "codeLanguage": "python",
+                  "codeFile": "evals.py"
+                },
+                "socials": {
+                  "auto": false,
+                  "links": {
+                    "linkedin": "https://www.linkedin.com/in/kaushikgaur",
+                    "email": "kaushikgaur404@gmail.com",
+                    "x": "errorboy4O4"
+                  }
+                }
+              }
+            }
+
+      # These go between the profilescape markers in README.md.
+      - name: Cards below the projects
+        uses: chethandvg/profilescape@6de24159e20a89dabf7b167088a02b444a5fe53f # v1 (v1.0.1)
+        with:
+          theme: aurora
+          cards: stack, 3d
+          include_private: false
+          readme: README.md
+          config: |
+            {
+              "options": {
+                "stack": {
+                  "icons": [
+                    "python:Python",
+                    "pandas:Pandas",
+                    "sql:SQL",
+                    "flask:Flask",
+                    "streamlit:Streamlit",
+                    "plotly:Plotly",
+                    "scikitlearn:scikit-learn",
+                    "powerbi:Power BI",
+                    "excel:Excel"
+                  ],
+                  "perRow": 9
+                }
+              }
+            }
