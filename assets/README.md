@@ -27,7 +27,7 @@ Where each skill is used:
 | Claude API | DineFlow, criciq, indiamandi |
 | Gemini API | multi-agent-customer-support, Teacher-AI-Platform, ai-innovator-research-agent, DineFlow |
 | Prompt engineering, structured outputs | ai-innovator-research-agent, Teacher-AI-Platform |
-| Pandas, NumPy, scikit-learn, statistics | criciq, Engage2Value, Linear-Regression-Implementation, Flix-Hackathon-2026 |
+| Pandas, NumPy, scikit-learn, statistics | criciq, Engage2Value, Flix-Hackathon-2026 |
 | SQL | multi-agent-customer-support (PostgreSQL), bharatcommerce and DineFlow (SQLite) |
 | Plotly, Streamlit | bharatcommerce, criciq, indiamandi |
 | Power BI, Excel | Power-BI-Sales-Store-Dashboard-Project, vrinda-store-sales-analysis |
