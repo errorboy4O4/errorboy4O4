@@ -1,6 +1,7 @@
 # Profile images
 
 - `support`, `teacher`, `innovator`, `dineflow`: the project illustrations, for light and dark, plus `-narrow` layouts for phones.
+- `demo-support`, `demo-teacher`: the two halves of the live demo strip. They are separate images because each one needs its own link.
 - `skills`: the skills section. Edit the `SKILLS` list in `projects.py`, and the alt text in the profile README, to change it.
 - `hero-*-narrow.svg`: the phone version of the Profilescape hero, whose text is too small at phone width.
 - `projects.py` draws all of them. Run `python assets/projects.py assets`.

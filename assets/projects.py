@@ -1,4 +1,4 @@
-"""Project illustrations, the skills section and the phone hero, drawn in Profilescape's aurora palette.
+"""Project illustrations, the demo strip, the skills section and the phone hero, drawn in Profilescape's aurora palette.
 
 Each image comes in dark and light, plus a -narrow layout for phones.
 Usage: python projects.py <output dir>
@@ -41,6 +41,37 @@ def p(d, fill="none", stroke="none", sw=2, extra=""):
 
 def tick(x, y, col, s=1, sw=3):
     return p(f"M{x - 6 * s} {y}l{4.5 * s} {5 * s}l{8 * s} {-10 * s}", stroke=col, sw=sw)
+
+
+# ---------------------------------------------------------------- type: one style each for headings and labels
+
+def fit(w):
+    """Hold a line to a set width, so a wider fallback font cannot push it past a phone card's edge."""
+    return f' textLength="{w}" lengthAdjust="spacingAndGlyphs"' if w else ""
+
+
+def heading(x, y, s, size, k, width=None):
+    return t(x, y, s, size, k["text"], 800, extra=f'letter-spacing="{-.018 * size:.2f}"' + fit(width))
+
+
+def label(x, y, s, size, k):
+    return t(x, y, s.upper(), size, k["a"], 600, cls="mono", extra=f'letter-spacing="{.08 * size:.2f}"')
+
+
+def halftone(x, y, cols, rows, step, k):
+    """Printed-dot accent growing into the bottom right corner (x, y). Used twice: the demo strip and the skills section, on wide screens."""
+    s = ""
+    for i in range(cols):
+        for j in range(rows):
+            rad = step * .42 * (1 - ((i / cols) ** 2 + (j / rows) ** 2) ** .5)
+            if rad > .6:
+                s += f'<circle cx="{x - step * (i + .5):g}" cy="{y - step * (j + .5):g}" r="{rad:.1f}"/>'
+    return f'<g clip-path="url(#card)" fill="{k["b"]}" opacity=".38">{s}</g>'
+
+
+def arrow(x, y, rad, k):
+    a = rad * .3
+    return c(x, y, rad, k["chip"], k["border"], 1.5) + p(f"M{x - a:g} {y + a:g}L{x + a:g} {y - a:g}M{x - a * .7:g} {y - a:g}H{x + a:g}V{y + a * .7:g}", stroke=k["a"], sw=rad * .12)
 
 
 # ---------------------------------------------------------------- scenes, each drawn in a 600 x 260 box
@@ -208,7 +239,8 @@ CARDS = {
 }
 
 
-def wrap(W, H, title, desc, css, body, k, rx):
+def wrap(W, H, title, desc, css, body, k, rx, view=None):
+    vx, vy, vw, vh = view or (0, 0, W, H)
     defs = (f'<clipPath id="card"><rect width="{W}" height="{H}" rx="{rx}"/></clipPath>'
             f'<linearGradient id="acc"><stop stop-color="{k["a"]}"/><stop offset="1" stop-color="{k["b"]}"/></linearGradient>'
             f'<linearGradient id="accv" x2="0" y2="1"><stop stop-color="{k["a"]}"/><stop offset="1" stop-color="{k["b"]}"/></linearGradient>'
@@ -218,16 +250,16 @@ def wrap(W, H, title, desc, css, body, k, rx):
             f'<radialGradient id="g2" cx="1" cy="1" r=".6"><stop stop-color="{k["b"]}" stop-opacity="{k["glow"]}"/><stop offset="1" stop-color="{k["b"]}" stop-opacity="0"/></radialGradient>')
     base = (f'.sans{{font-family:{SANS}}}.mono{{font-family:{MONO}}}{css}'
             "@media (prefers-reduced-motion:reduce){*{animation:none!important}}")
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d">'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{vw}" height="{vh}" viewBox="{vx} {vy} {vw} {vh}" role="img" aria-labelledby="t d">'
             f'<title id="t">{escape(title)}</title><desc id="d">{escape(desc)}</desc><style>{base}</style><defs>{defs}</defs>'
             f'<g clip-path="url(#card)"><rect width="{W}" height="{H}" fill="{k["panel"]}"/><rect width="{W}" height="{H}" fill="url(#g1)"/><rect width="{W}" height="{H}" fill="url(#g2)"/></g>'
             f'<rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="{rx - .75}" fill="none" stroke="{k["border"]}" stroke-width="1.5"/>{body}</svg>\n')
 
 
-def chips(x, y, labels, k, size, h):
+def chips(x, y, labels, k, size, h, em=.53, pad=1.7):
     s = ""
     for lab in labels:
-        w = round(len(lab) * size * .53 + size * 1.7)
+        w = round(len(lab) * size * em + size * pad)
         s += r(x, y, w, h, h / 2, k["chip"], k["border"], 1.5) + t(x + w / 2, y + h / 2 + size * .35, lab, size, k["text"], 600, "middle")
         x += w + size * .6
     return s
@@ -241,18 +273,44 @@ def card(key, mode, narrow):
     if narrow:
         W, H = 400, 372
         body = f'<g transform="translate(18 18) scale(.6067)">{art}</g>'
-        body += t(20, 214, title, 23.5, k["text"], 750, extra='letter-spacing="-.4"')
+        body += heading(22, 214, title, 23.5, k, 350 if key == "support" else None)
         for i, s in enumerate(lines):
-            body += t(20, 244 + i * 24, s, 17.5, k["muted"])
-        body += chips(20, 318, facts, k, 14.5 if key == "support" else 15.5, 34)
+            body += t(22, 244 + i * 24, s, 17.5, k["muted"])
+        body += chips(22, 318, facts, k, 15, 34, .5, 1.3)
         return wrap(W, H, title, desc, css, body, k, 18)
     W, H = 1200, 320
-    body = t(56, 92, title, 31, k["text"], 750, extra='letter-spacing="-.6"')
+    body = heading(56, 92, title, 31, k)
     for i, s in enumerate(lines):
         body += t(56, 134 + i * 31, s, 22, k["muted"])
     body += chips(56, 226, facts, k, 19, 42)
     body += f'<g transform="translate(572 35) scale(.962)">{art}</g>'
     return wrap(W, H, title, desc, css, body, k, 20)
+
+
+DEMOS = {
+    "support": ("Multi-Agent Customer Support", "Pick a demo customer and start a chat.", "Takes a minute or two to wake."),
+    "teacher": ("Teacher AI Platform", "See two real runs, checked against the source.", ""),
+}
+
+
+# The strip is drawn 1200 wide and cut into two images at x=600, because GitHub gives each image one link.
+def demo(key, mode, narrow):
+    k = AURORA[mode]
+    title, line, note = DEMOS[key]
+    last = key == "teacher"
+    desc = f"Live demo. {line} {note}".strip()
+    if narrow:
+        H, gap = (154 if note else 128), (0 if last else 9)
+        b = c(28, 35, 5, k["ok"]) + label(42, 40, "Live demo", 15, k) + arrow(364, 34, 13, k)
+        b += heading(22, 77, title, 23.5, k, None if last else 350) + t(22, 103, line, 17.5, k["muted"], extra=fit(354 if last else None))
+        b += t(22, 129, note, 16.5, k["muted"]) if note else ""
+        return wrap(400, H, title, desc, "", b, k, 18, view=(0, 0, 400, H + gap))
+    H, x = 220, 656 if last else 56
+    b = halftone(1200, H, 12, 5, 13, k) if last else p(f"M600 40V{H - 40}", stroke=k["border"], sw=1.5)
+    b += c(x + 7, 56, 6.5, k["ok"]) + label(x + 24, 62, "Live demo", 18, k) + arrow(x + 470, 56, 18, k)
+    b += heading(x, 110, title, 31, k) + t(x, 146, line, 22, k["muted"])
+    b += t(x, 177, note, 19, k["muted"]) if note else ""
+    return wrap(1200, H, title, desc, "", b, k, 20, view=(600 if last else 0, 0, 600, H))
 
 
 def hero_narrow(mode):
@@ -261,11 +319,11 @@ def hero_narrow(mode):
     W, H = 400, 300
     css = ("@keyframes d1{to{transform:translate(50px,20px)}}.o1{animation:d1 16s ease-in-out infinite alternate}"
            "@keyframes pu{50%{opacity:.35}}.pu{animation:pu 2.4s ease-in-out infinite}")
-    body = c(32, 40, 5, k["ok"], extra='class="pu"') + t(45, 46, "Open to remote roles", 16.5, k["muted"], 500)
+    body = c(32, 40, 5, k["ok"], extra='class="pu"') + t(45, 46, "Open to remote roles", 15, k["muted"], cls="mono")
     body += t(22, 98, "Kaushik Gaur", 50, "url(#acc)", 800, extra='letter-spacing="-1.6"')
-    body += t(24, 130, "AI Engineer", 22, k["text"], 650)
-    body += t(24, 160, "I build AI systems,", 18, k["muted"]) + t(24, 183, "then test whether they work.", 18, k["muted"])
-    body += chips(22, 206, ["Python", "LLM Agents & Evaluation"], k, 15, 34) + chips(22, 248, ["RAG", "SQL"], k, 15, 34)
+    body += t(22, 130, "AI Engineer", 22, k["text"], 600)
+    body += t(22, 160, "I build AI systems,", 18, k["muted"]) + t(22, 183, "then test whether they work.", 18, k["muted"])
+    body += chips(22, 206, ["Python", "LLM Agents & Evaluation"], k, 15, 34, .5, 1.8) + chips(22, 248, ["RAG", "SQL"], k, 15, 34, .5, 1.8)
     return wrap(W, H, "Kaushik Gaur, AI Engineer", "I build AI systems, then test whether they work.", css, body, k, 18)
 
 
@@ -295,21 +353,21 @@ def skills(mode, narrow):
         lead = gi == 0
         if narrow:
             cols, x0, cw = (1, m, W - 2 * m) if lead else (2, m, 184)
-            ts, ds, lh = (20, 16.5, 22) if lead else (17.5, 16, 21)
-            b += t(m, y, group.replace("|", " "), 16.5, k["a"], 700)
+            ts, ds, lh = (20, 16, 22) if lead else (17.5, 16, 21)
+            b += label(m, y, group.replace("|", " "), 15, k)
             y += 34
         else:
             cols, x0 = (3, m + 188) if lead else (4, m + 188)
             cw = (W - m - x0 + 20) / cols
-            ts, ds, lh = (26, 19, 26) if lead else (21, 18.5, 25)
+            ts, ds, lh = (26, 19, 26) if lead else (21, 19, 25)
             for n, line in enumerate(group.split("|")):
-                b += t(m, y + n * (lh + 2), line, 21, k["a"], 700)
+                b += label(m, y + n * (lh - 1), line, 18, k)
         for i in range(0, len(items), cols):
             depth = 0
             for j, (name, detail) in enumerate(items[i:i + cols]):
                 x = round(x0 + j * cw, 1)
                 lines = [detail.replace("|", " ")] if narrow and lead and len(detail) < 46 else detail.split("|")
-                b += t(x, y, name, ts, k["text"], 700 if lead else 650, extra='letter-spacing="-.3"' if lead else "")
+                b += t(x, y, name, ts, k["text"], 700, extra=f'letter-spacing="{-.012 * ts:.2f}"')
                 for n, line in enumerate(lines):
                     b += t(x, y + lh + 2 + n * lh, line, ds, k["muted"])
                 depth = max(depth, len(lines))
@@ -322,6 +380,8 @@ def skills(mode, narrow):
         y += 32 if narrow else 48
     H = round(last + (26 if narrow else 40))
     desc = ". ".join(f"{g.replace('|', ' ')}: " + "; ".join(f"{n} ({d.replace('|', ' ')})" for n, d in it) for g, it in SKILLS) + "."
+    if not narrow:
+        b = halftone(W, H, 26, 8, 13, k) + b  # fills the empty corner; phones have none
     return wrap(W, H, "Skills", desc, "", b, k, 18 if narrow else 20)
 
 
@@ -332,6 +392,10 @@ if __name__ == "__main__":
             for nr in (False, True):
                 with open(f"{OUT}/{key}-{mode}{'-narrow' if nr else ''}.svg", "w", encoding="utf8", newline="\n") as f:
                     f.write(card(key, mode, nr))
+        for key in DEMOS:
+            for nr in (False, True):
+                with open(f"{OUT}/demo-{key}-{mode}{'-narrow' if nr else ''}.svg", "w", encoding="utf8", newline="\n") as f:
+                    f.write(demo(key, mode, nr))
         for nr in (False, True):
             with open(f"{OUT}/skills-{mode}{'-narrow' if nr else ''}.svg", "w", encoding="utf8", newline="\n") as f:
                 f.write(skills(mode, nr))
