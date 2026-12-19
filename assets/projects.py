@@ -281,8 +281,8 @@ SKILLS = [
                    ("Data analysis", "Statistics"), ("Dashboards", "Plotly, Streamlit,|Power BI, Excel")]),
     ("Engineering", [("Backend", "Flask, FastAPI,|SQLAlchemy, REST APIs"), ("Testing", "pytest, suites of|up to 828 tests"),
                      ("Git and CI", "GitHub,|GitHub Actions"), ("Deployment", "Vercel, Render")]),
+    ("Working|familiarity", [("LangChain", "Chat models,|tool calling"), ("Hugging Face", "Sentence Transformers|embeddings")]),
 ]
-FAMILIAR = ("Working familiarity", "LangChain, Hugging Face")
 
 
 def skills(mode, narrow):
@@ -296,13 +296,14 @@ def skills(mode, narrow):
         if narrow:
             cols, x0, cw = (1, m, W - 2 * m) if lead else (2, m, 184)
             ts, ds, lh = (20, 16.5, 22) if lead else (17.5, 16, 21)
-            b += t(m, y, group, 16.5, k["a"], 700)
+            b += t(m, y, group.replace("|", " "), 16.5, k["a"], 700)
             y += 34
         else:
             cols, x0 = (3, m + 188) if lead else (4, m + 188)
             cw = (W - m - x0 + 20) / cols
             ts, ds, lh = (26, 19, 26) if lead else (21, 18.5, 25)
-            b += t(m, y, group, 21, k["a"], 700)
+            for n, line in enumerate(group.split("|")):
+                b += t(m, y + n * (lh + 2), line, 21, k["a"], 700)
         for i in range(0, len(items), cols):
             depth = 0
             for j, (name, detail) in enumerate(items[i:i + cols]):
@@ -312,16 +313,15 @@ def skills(mode, narrow):
                 for n, line in enumerate(lines):
                     b += t(x, y + lh + 2 + n * lh, line, ds, k["muted"])
                 depth = max(depth, len(lines))
+            last = y + 2 + depth * lh
             y += depth * lh + ((38 if lead else 34) if narrow else (56 if lead else 50))
+        if gi == len(SKILLS) - 1:
+            break
         y += ((-12 if lead else -8) if narrow else (-20 if lead else -14))
         b += p(f"M{m} {y}H{W - m}", stroke=k["border"], sw=1.5)
         y += 32 if narrow else 48
-    b += t(m, y, FAMILIAR[0], 16 if narrow else 18.5, k["muted"], 600)
-    if narrow:
-        y += 23
-    b += t(m if narrow else m + 188, y, FAMILIAR[1], 16 if narrow else 18.5, k["muted"])
-    H = round(y + (26 if narrow else 40))
-    desc = ". ".join(f"{g}: " + "; ".join(f"{n} ({d.replace('|', ' ')})" for n, d in it) for g, it in SKILLS) + f". {FAMILIAR[0]}: {FAMILIAR[1]}."
+    H = round(last + (26 if narrow else 40))
+    desc = ". ".join(f"{g.replace('|', ' ')}: " + "; ".join(f"{n} ({d.replace('|', ' ')})" for n, d in it) for g, it in SKILLS) + "."
     return wrap(W, H, "Skills", desc, "", b, k, 18 if narrow else 20)
 
 
