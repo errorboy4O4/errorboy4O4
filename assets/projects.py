@@ -231,7 +231,7 @@ CARDS = {
     "support": ("Multi-Agent Customer Support", ["Agents look up orders, check policy", "and write refund requests.", "A person approves every payout."],
                 ["Over 91% pass rate", "50 test chats × 3 runs"], support),
     "teacher": ("Teacher AI Platform", ["Turns a textbook chapter into a", "lesson plan, teacher guide and", "assessment, checked against the source."],
-                ["94 tests", "10-stage pipeline"], teacher),
+                ["162 tests", "10-stage pipeline"], teacher),
     "innovator": ("AI Innovator", ["Writes a cited company brief from", "messy documents. Every fact needs a", "quote found in the source."],
                   ["54 tests", "7-stage pipeline"], innovator),
     "dineflow": ("DineFlow", ["Restaurant ordering for guests, chefs,", "waiters and managers. Describe a craving", "and AI builds a dish from what's in stock."],
@@ -343,7 +343,7 @@ SKILLS = [
                     ("Prompt engineering", "Structured outputs")]),
     ("ML / Data", [("Python", "Pandas, NumPy,|scikit-learn"), ("SQL", "PostgreSQL,|SQLite"),
                    ("Data analysis", "Statistics"), ("Dashboards", "Plotly, Streamlit,|Power BI, Excel")]),
-    ("Engineering", [("Backend", "Flask, FastAPI,|SQLAlchemy, REST APIs"), ("Testing", "pytest, suites of|up to 828 tests"),
+    ("Engineering", [("Backend", "Flask, FastAPI,|SQLAlchemy, REST APIs"), ("Testing", "pytest, suites of|up to 1,106 tests"),
                      ("Git and CI", "GitHub,|GitHub Actions"), ("Deployment", "Vercel, Render")]),
     ("Working|familiarity", [("LangChain", "Chat models,|tool calling"), ("Hugging Face", "Sentence Transformers|embeddings")]),
 ]
