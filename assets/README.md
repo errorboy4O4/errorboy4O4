@@ -13,7 +13,7 @@ Where the numbers come from:
 | On the profile | Source |
 | --- | --- |
 | Over 91% pass rate, 50 test chats x 3 runs | [multi-agent-customer-support evaluation report](https://github.com/errorboy4O4/multi-agent-customer-support/blob/main/evals/results/suite/report.md): 92.6% and 91.3% for the two designs |
-| 178, 54 and 216 tests | `pytest` in Teacher-AI-Platform, ai-innovator-research-agent and DineFlow, all passing on 25 December 2026 |
+| 187, 54 and 216 tests | `pytest` in Teacher-AI-Platform, ai-innovator-research-agent and DineFlow, all passing: the first on 26 December 2026, the other two on 25 December 2026 |
 | 10-stage and 7-stage pipelines | The README of each repository |
 
 Where each skill is used:
