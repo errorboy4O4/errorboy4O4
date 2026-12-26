@@ -233,7 +233,7 @@ CARDS = {
     "teacher": ("Teacher AI Platform", ["Turns a textbook chapter into a", "lesson plan, teacher guide and", "assessment, checked against the source."],
                 ["187 tests", "10-stage pipeline"], teacher),
     "innovator": ("AI Innovator", ["Writes a cited company brief from", "messy documents. Every fact needs a", "quote found in the source."],
-                  ["54 tests", "7-stage pipeline"], innovator),
+                  ["546 tests", "7-stage pipeline"], innovator),
     "dineflow": ("DineFlow", ["Restaurant ordering for guests, chefs,", "waiters and managers. Describe a craving", "and AI builds a dish from what's in stock."],
                  ["216 tests", "Team of four"], dineflow),
 }
