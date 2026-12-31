@@ -1,0 +1,32 @@
+name: Contribution city
+
+on:
+  schedule:
+    - cron: "23 * * * *" # every hour, so the city stays current
+  push:
+    branches: [main] # commits made by this workflow do not start it again
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-city
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 -B assets/draw.py year
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit if anything changed
+        run: |
+          git diff --quiet && echo "No change" && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update the contribution city [skip ci]"
+          git pull --rebase
+          git push

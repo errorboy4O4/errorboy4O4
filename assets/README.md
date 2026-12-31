@@ -1,12 +1,12 @@
-# Profile images
+# Profile pictures
 
-- `support`, `teacher`, `innovator`, `dineflow`: the project illustrations, for light and dark, plus `-narrow` layouts for phones.
-- `demo-support`, `demo-teacher`: the two halves of the live demo strip. They are separate images because each one needs its own link.
-- `skills`: the skills section. Edit the `SKILLS` list in `projects.py`, and the alt text in the profile README, to change it.
-- `hero-*-narrow.svg`: the phone version of the Profilescape hero, whose text is too small at phone width.
-- `projects.py` draws all of them. Run `python assets/projects.py assets`.
+`draw.py` draws every picture with the Python standard library: `python assets/draw.py`. To change a project or a skill, edit `CARDS` or `SKILLS` there and the alt text in the profile README.
 
-The hero, social buttons and contribution card are redrawn every hour, and after each push, by `.github/workflows/profilescape.yml`.
+- The cat is from my profile photo. It tests the name, and the name holds.
+- Day and night live inside each picture (`prefers-color-scheme` in the SVG), so they follow the theme picked on GitHub as well as the system's.
+- `-narrow` pictures are for phones.
+- `year.svg` is redrawn every hour from my GitHub contributions by `.github/workflows/city.yml`.
+- The letters are Sansita Black and Alegreya Sans, both under the SIL Open Font License (`fonts/`), stored as outlines in `glyphs.json`.
 
 Where the numbers come from:
 
