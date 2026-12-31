@@ -239,7 +239,7 @@ CARDS = {
     "support": ("Multi-Agent Customer Support", support,
                 ["Agents look up orders, check policy", "and write refund requests.", "A person approves every payout."], ["Over 91% pass rate", "50 test chats, 3 runs each"]),
     "teacher": ("Teacher AI Platform", teacher,
-                ["Turns a textbook chapter into a", "lesson plan, teacher guide and", "assessment, checked against the source."], ["187 tests", "10-stage pipeline"]),
+                ["Turns a textbook chapter into a lesson", "plan, teacher guide and assessment, then", "compares their wording with the chapter’s."], ["187 tests", "10-stage pipeline"]),
     "innovator": ("AI Innovator", innovator,
                   ["Writes a cited company brief from", "messy documents. Every fact needs a", "quote found in the source."], ["666 tests", "7-stage pipeline"]),
     "dineflow": ("DineFlow", dineflow,
