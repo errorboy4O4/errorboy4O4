@@ -239,11 +239,11 @@ CARDS = {
     "support": ("Multi-Agent Customer Support", support,
                 ["Agents look up orders, check policy", "and write refund requests.", "A person approves every payout."], ["Over 91% pass rate", "50 test chats, 3 runs each"]),
     "teacher": ("Teacher AI Platform", teacher,
-                ["Turns a textbook chapter into a lesson", "plan, teacher guide and assessment, then", "compares their wording with the chapter’s."], ["187 tests", "10-stage pipeline"]),
+                ["Turns a textbook chapter into a lesson", "plan, teacher guide and assessment, then", "compares their wording with the chapter’s."], ["192 tests", "10-stage pipeline"]),
     "innovator": ("AI Innovator", innovator,
-                  ["Writes a cited company brief from", "messy documents. Every fact needs a", "quote found in the source."], ["1,087 tests", "8-stage pipeline"]),
+                  ["Writes a cited company brief from", "messy documents. Every fact needs a", "quote found in the source."], ["1,098 tests", "8-stage pipeline"]),
     "dineflow": ("DineFlow", dineflow,
-                 ["Restaurant ordering for guests, chefs,", "waiters and managers. Describe a craving", "and AI builds a dish from what’s in stock."], ["216 tests", "Team of four"]),
+                 ["Restaurant ordering for guests, chefs,", "waiters and managers. Describe a craving", "and AI builds a dish from what’s in stock."], ["228 tests", "Team of four"]),
 }
 ACTIONS = {"support": [("demo", "Open the live demo"), ("code", "See the code")], "teacher": [("demo", "Open the live demo"), ("code", "See the code")],
            "innovator": [("brief", "Read a sample brief"), ("code", "See the code")], "dineflow": [("code", "See the code")]}
@@ -284,7 +284,7 @@ SKILLS = [
                       ("Guardrails", "human approval, hallucination and grounding checks"), ("RAG", "ChromaDB, embeddings, vector search"),
                       ("LLM APIs", "Claude, Gemini"), ("Prompt engineering", "structured outputs")]),
     ("ML and data", [("Python", "Pandas, NumPy, scikit-learn"), ("SQL", "PostgreSQL, SQLite"), ("Data analysis", "statistics"), ("Dashboards", "Plotly, Streamlit, Power BI, Excel")]),
-    ("Engineering", [("Backend", "Flask, FastAPI, SQLAlchemy, REST APIs"), ("Testing", "pytest, suites of up to 1,106 tests"), ("Git and CI", "GitHub, GitHub Actions"), ("Deployment", "Vercel, Render")]),
+    ("Engineering", [("Backend", "Flask, FastAPI, SQLAlchemy, REST APIs"), ("Testing", "pytest, suites of up to 1,115 tests"), ("Git and CI", "GitHub, GitHub Actions"), ("Deployment", "Vercel, Render")]),
     ("Working familiarity", [("LangChain", "chat models, tool calling"), ("Hugging Face", "Sentence Transformers embeddings")]),
 ]
 
